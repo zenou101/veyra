@@ -49,7 +49,7 @@ public sealed class HotkeysViewModel : PageViewModel
         // The old "activate specific profile" row had no profile target and no
         // registered handler. Existing saved entries are ignored until the action
         // has a target picker.
-        foreach (var binding in bindings.Where(b => b.Action != HotkeyAction.ActivateProfile))
+        foreach (var binding in bindings.Where(b => b.Action != HotkeyAction.ActivateProfile && b.Action != HotkeyAction.ToggleCrosshair))
         {
             Rows.Add(new HotkeyRow(binding));
         }

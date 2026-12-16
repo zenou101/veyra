@@ -6,7 +6,7 @@
         WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
-        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextFormattingMode="Ideal"
         TextOptions.TextRenderingMode="ClearType">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
@@ -246,7 +246,7 @@
 
                 <ContentControl x:Name="PageHost" Content="{Binding PageHostContent, NotifyOnTargetUpdated=True}"
                                 RenderOptions.ClearTypeHint="Enabled"
-                                TextOptions.TextFormattingMode="Display">
+                                TextOptions.TextFormattingMode="Ideal">
                     <ContentControl.Triggers>
                         <EventTrigger RoutedEvent="Binding.TargetUpdated">
                             <BeginStoryboard>

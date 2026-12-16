@@ -78,9 +78,10 @@
     <SolidColorBrush x:Key="LogoGradientBrush" Color="{StaticResource AccentColor}" />
     <SolidColorBrush x:Key="StatusBarGradientBrush" Color="#0B0B0D" />
 
-    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI Semibold, Segoe UI</FontFamily>
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
-    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+    <!-- One family everywhere: no monospace face, so numbers and labels read as one voice. -->
+    <FontFamily x:Key="MonoFont">Segoe UI Variable Text, Segoe UI</FontFamily>
 
     <!-- Motion: one duration and easing everywhere. -->
     <Duration x:Key="MotionFast">0:0:0.12</Duration>
@@ -90,7 +91,7 @@
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
         <Setter Property="FontSize" Value="13" />
-        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
         <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
     </Style>
 

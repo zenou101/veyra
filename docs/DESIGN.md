@@ -26,7 +26,7 @@ raw colours, so a change to a token changes the whole app.
 Contrast (WCAG) on Surface: Text 15.3, Muted 7.1, Faint 5.2, Accent 8.2. Faint on SurfaceRaised is 4.8.
 
 Radii: 6 (badges), 8 (buttons, inputs, chips), 12 (panels). Spacing grid: 4/8/12/16/24/32; page margin 32.
-Type (Segoe UI Variable): page title 24 semibold, panel title 16, section title 13 semibold, body 13,
+Type (one family: Segoe UI Variable where installed, else Segoe UI; no monospace; ideal text formatting for even letter spacing): page title 24 semibold, panel title 16, section title 13 semibold, body 13,
 caption 12.5, hint 11.5. Motion: 120 ms / 180 ms, ease-out; page fade on navigation, toggle thumb slide.
 
 ## Components
@@ -34,6 +34,11 @@ caption 12.5, hint 11.5. Motion: 120 ms / 180 ms, ease-out; page fade on navigat
 `ToggleSwitch`, `Slider`, `TextBox` (placeholder text through the `Tag` property), `Chip` list items,
 `Panel`/`Card`, `Badge`, `SegmentRadio`. Every interactive control has hover, pressed, disabled and a
 keyboard focus ring in the accent colour.
+
+## Scope
+The sidebar holds Display (saturation, gamma, brightness, contrast, temperature, saved looks), Customize and More.
+The Resolution, Monitor, Crosshair and Profiles pages are no longer reachable; their code is left in place.
+The crosshair hotkey and tray entry are removed.
 
 ## Compatibility notes
 The old gradient and glow brush keys still exist (now flat) so no page breaks. `AppearanceService`
