@@ -23,7 +23,6 @@ public sealed class ShellViewModel : ObservableObject
     public ShellViewModel()
     {
         Display = new DisplayViewModel();
-        Resolution = new ResolutionViewModel();
         Monitor = new MonitorViewModel();
         Customize = new CustomizeViewModel();
         Crosshair = new CrosshairViewModel();
@@ -34,7 +33,6 @@ public sealed class ShellViewModel : ObservableObject
         MainNavigation = new[]
         {
             new NavigationEntry(Display),
-            new NavigationEntry(Resolution),
             new NavigationEntry(Monitor),
             new NavigationEntry(Customize),
             new NavigationEntry(Crosshair),
@@ -49,7 +47,6 @@ public sealed class ShellViewModel : ObservableObject
     }
 
     public DisplayViewModel Display { get; }
-    public ResolutionViewModel Resolution { get; }
     public MonitorViewModel Monitor { get; }
     public CustomizeViewModel Customize { get; }
     public CrosshairViewModel Crosshair { get; }

@@ -50,16 +50,29 @@
                                     <DataTemplate>
                                         <Grid Margin="0,0,0,8">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="220" />
-                                                <ColumnDefinition Width="190" />
                                                 <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="170" />
                                             </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
                                             <TextBlock Text="{Binding ActionLabel}" Style="{StaticResource FieldLabel}"
-                                                       TextWrapping="Wrap" />
-                                            <TextBox Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Error}" Foreground="{StaticResource DangerBrush}"
-                                                       Style="{StaticResource Caption}" VerticalAlignment="Center"
-                                                       Margin="10,0,0,0" TextWrapping="Wrap" />
+                                                       TextWrapping="Wrap" Margin="0,0,12,0" />
+                                            <TextBox Grid.Column="1" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                                                     Tag="Press a combination" />
+                                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Error}"
+                                                       Foreground="{StaticResource DangerBrush}" Margin="0,4,0,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                                                        <Style.Triggers>
+                                                            <Trigger Property="Text" Value="">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

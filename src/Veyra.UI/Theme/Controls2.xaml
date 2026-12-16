@@ -12,10 +12,9 @@
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Grid Width="40" Height="22" VerticalAlignment="Center">
                             <Border x:Name="Track" CornerRadius="11"
-                                    Background="#0C1A21" BorderBrush="{StaticResource BorderStrongBrush}"
-                                    BorderThickness="1" />
+                                    Background="{StaticResource SurfaceHoverBrush}" BorderThickness="0" />
                             <Border x:Name="Thumb" Width="16" Height="16" CornerRadius="8"
-                                    Background="#8FA6B1" HorizontalAlignment="Left" Margin="3,0,0,0"
+                                    Background="#A2A2AB" HorizontalAlignment="Left" Margin="3,0,0,0"
                                     VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                                 <Border.RenderTransform>
                                     <TranslateTransform x:Name="KnobMove" X="0" />
@@ -27,7 +26,6 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Track" Property="Background" Value="{StaticResource AccentBrush}" />
-                            <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                             <Setter TargetName="Thumb" Property="Background" Value="#FFFFFF" />
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
@@ -53,7 +51,7 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                            <Setter TargetName="Thumb" Property="Background" Value="#FFFFFF" />
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource AccentBrightBrush}" />
@@ -90,8 +88,7 @@
                     <Grid Background="Transparent">
                         <Border x:Name="FocusRing" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1"
                                 CornerRadius="12" Margin="-2" Opacity="0" IsHitTestVisible="False" />
-                        <Border Height="4" CornerRadius="2" Background="#162832"
-                                BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                        <Border Height="4" CornerRadius="2" Background="{StaticResource SurfaceHoverBrush}"
                                 VerticalAlignment="Center" />
                         <Track x:Name="PART_Track" VerticalAlignment="Center">
                             <Track.DecreaseRepeatButton>
@@ -105,15 +102,14 @@
                                               Background="Transparent" />
                             </Track.IncreaseRepeatButton>
                             <Track.Thumb>
-                                <Thumb Width="14" Height="14" Cursor="Hand" Focusable="False">
+                                <Thumb Width="16" Height="16" Cursor="Hand" Focusable="False">
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Ellipse x:Name="ThumbDot" Fill="#FFFFFF"
-                                                     Stroke="{StaticResource AccentBrush}" StrokeThickness="2" />
+                                            <Ellipse x:Name="ThumbDot" Fill="#FFFFFF" Stroke="{StaticResource BgBrush}" StrokeThickness="2" />
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter TargetName="ThumbDot" Property="Stroke"
-                                                            Value="{StaticResource AccentBrightBrush}" />
+                                                            Value="{StaticResource AccentBrush}" />
                                                 </Trigger>
                                                 <Trigger Property="IsDragging" Value="True">
                                                     <Setter TargetName="ThumbDot" Property="Fill"
@@ -144,9 +140,9 @@
     </Style>
 
     <Style TargetType="TextBox">
-        <Setter Property="Background" Value="#08131A" />
+        <Setter Property="Background" Value="{StaticResource InsetBrush}" />
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}" />
         <Setter Property="SelectionBrush" Value="{StaticResource AccentBrush}" />
@@ -162,14 +158,22 @@
                     <Border x:Name="Root" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
-                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
+                        <Grid>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" />
+                            <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Margin="{TemplateBinding Padding}"
+                                       Foreground="{StaticResource TextFaintBrush}" IsHitTestVisible="False"
+                                       VerticalAlignment="Center" Visibility="Collapsed" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="Hint" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="#4A4A52" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.45" />

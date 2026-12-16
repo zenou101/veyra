@@ -42,11 +42,11 @@
                                 <TextBlock Text="{Binding SelectedDisplay.FriendlyName, StringFormat=Now on {0}}"
                                            Style="{StaticResource Tiny}" />
                                 <TextBlock Text="{Binding CurrentResolution}" Style="{StaticResource BigNumber}"
-                                           FontSize="40" Margin="0,4,0,0" />
+                                           FontSize="32" Margin="0,4,0,0" />
                                 <TextBlock Text="{Binding CurrentDetail}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
                                 <TextBlock Text="{Binding ModeCount}" Style="{StaticResource Tiny}" Margin="0,14,0,0" />
                             </StackPanel>
-                            <Border Grid.Column="1" Background="#07151E" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                            <Border Grid.Column="1" Background="{StaticResource InsetBrush}" BorderThickness="0"
                                     CornerRadius="10" Padding="14,12" VerticalAlignment="Center">
                                 <StackPanel>
                                     <TextBlock Text="{Binding AspectLabel}" FontSize="17" FontWeight="SemiBold"
