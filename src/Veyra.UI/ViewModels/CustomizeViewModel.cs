@@ -84,8 +84,8 @@ public sealed class CustomizeViewModel : PageViewModel
     {
         get
         {
-            var panel = IsSlate ? Color.FromRgb(7, 19, 26) : Color.FromRgb(8, 20, 27);
-            var text = Color.FromRgb(242, 251, 255);
+            var panel = IsSlate ? Color.FromRgb(18, 18, 20) : Color.FromRgb(22, 22, 24);
+            var text = Color.FromRgb(236, 236, 238);
             static double Channel(byte value)
             {
                 var v = value / 255.0;

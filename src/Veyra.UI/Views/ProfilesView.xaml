@@ -15,7 +15,7 @@
 
             <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
                 <StackPanel>
-                    <TextBlock Text="Pick a game" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="New profile" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="Choose the executable, give the profile a name and assign one of your looks."
                                Style="{StaticResource Tiny}" Margin="0,4,0,0" />
 
@@ -28,7 +28,7 @@
 
                         <StackPanel>
                             <TextBlock Text="Game name" Style="{StaticResource Label}" Margin="0,0,0,5" />
-                            <TextBox Text="{Binding GameName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Text="{Binding GameName, UpdateSourceTrigger=PropertyChanged}" Tag="For example, Valorant" />
 
                             <TextBlock Text="Executable" Style="{StaticResource Label}" Margin="0,12,0,5" />
                             <Grid>
@@ -36,8 +36,8 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBox Text="{Binding ExecutableName, UpdateSourceTrigger=PropertyChanged}" />
-                                <Button Grid.Column="1" Content="Browse…" Style="{StaticResource GhostButton}"
+                                <TextBox Text="{Binding ExecutableName, UpdateSourceTrigger=PropertyChanged}" Tag="For example, VALORANT-Win64-Shipping.exe" />
+                                <Button Grid.Column="1" Content="Browse…" Style="{StaticResource SecondaryButton}"
                                         Margin="8,0,0,0" Click="Browse_Click" />
                             </Grid>
 
@@ -100,9 +100,11 @@
                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
 
-                    <TextBlock Text="No game profiles yet. Pick a game above, choose one of your looks and save it here."
-                               Style="{StaticResource Caption}" Margin="0,14,0,8"
-                               Visibility="{Binding EmptyVisibility}" />
+                    <StackPanel Margin="0,16,0,8" Visibility="{Binding EmptyVisibility}">
+                        <TextBlock Text="No profiles yet" FontWeight="SemiBold" />
+                        <TextBlock Text="Pick a game above, choose one of your looks and save it here."
+                                   Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                    </StackPanel>
 
                     <ItemsControl ItemsSource="{Binding Profiles}" Margin="0,10,0,0">
                         <ItemsControl.ItemTemplate>
@@ -133,12 +135,22 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <TextBlock Text="Automatic process watching is not enabled in this build. A profile changes colour only when you apply it, so a game can never be changed without you seeing it."
-                               Style="{StaticResource Caption}" Margin="0,8,0,0" />
+                    <TextBlock Text="Profiles are applied only when you choose Apply. Automatic game detection is not enabled in this build, so nothing changes without you seeing it."
+                               Style="{StaticResource Tiny}" TextWrapping="Wrap" Margin="0,12,0,0" />
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="{Binding Status}" Style="{StaticResource Caption}" Margin="2,12,0,0" />
+            <TextBlock Text="{Binding Status}" Margin="2,12,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -110,9 +110,6 @@ public partial class MainWindow : Window
     {
         switch (action)
         {
-            case HotkeyAction.ToggleCrosshair:
-                _shell.Crosshair.Toggle();
-                break;
             case HotkeyAction.OpenVeyra:
                 ShowFromTray();
                 break;
@@ -153,7 +150,6 @@ public partial class MainWindow : Window
 
         var menu = new ContextMenuStrip();
         menu.Items.Add("Open Veyra", null, (_, _) => ShowFromTray());
-        menu.Items.Add("Toggle crosshair", null, (_, _) => _shell.Crosshair.Toggle());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => ExitApplication());
         _tray.ContextMenuStrip = menu;

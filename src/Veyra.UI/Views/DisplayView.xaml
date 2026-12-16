@@ -77,7 +77,7 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Saturation" Style="{StaticResource SectionTitle}" Margin="0" />
-                                    <Border Background="{StaticResource AccentSoftBrush}" BorderBrush="#24586A" BorderThickness="1"
+                                    <Border Background="{StaticResource AccentSoftBrush}" BorderThickness="0"
                                             CornerRadius="5" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding SaturationProviderLabel}" FontSize="9.5" FontWeight="Bold"
                                                    Foreground="{StaticResource AccentBrightBrush}" />
@@ -131,11 +131,11 @@
                     <!-- Fine tune -->
                     <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
                         <StackPanel>
-                            <Grid>
+                            <StackPanel>
                                 <TextBlock Text="Fine tune" Style="{StaticResource SectionTitle}" Margin="0" />
                                 <TextBlock Text="Contrast, highlights and shadows also change how dark it looks, not just gamma."
-                                           Style="{StaticResource Tiny}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                            </Grid>
+                                           Style="{StaticResource Tiny}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
 
                             <Grid Margin="0,16,0,0">
                                 <Grid.ColumnDefinitions>
@@ -191,8 +191,8 @@
                 </StackPanel>
 
                 <!-- Saved looks -->
-                <Border Grid.Column="1" Style="{StaticResource Panel}" Padding="18" Margin="12,0,0,0"
-                        VerticalAlignment="Top">
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
+                <Border Style="{StaticResource Panel}" Padding="18">
                     <StackPanel>
                         <Grid>
                             <TextBlock Text="Saved looks" Style="{StaticResource SectionTitle}" Margin="0" />
@@ -251,12 +251,43 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox Text="{Binding PresetName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Text="{Binding PresetName, UpdateSourceTrigger=PropertyChanged}" Tag="Name this look" />
                             <Button Grid.Column="1" Content="Save look" Style="{StaticResource PrimaryButton}"
                                     Margin="8,0,0,0" Click="SavePreset_Click" />
                         </Grid>
                     </StackPanel>
                 </Border>
+
+                <!-- Monitor hardware brightness and contrast (DDC/CI); hidden when the monitor does not expose it. -->
+                <Border Padding="18" Margin="0,12,0,0"
+                        DataContext="{Binding Hardware}">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource Panel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <TextBlock Text="Monitor hardware" Style="{StaticResource SectionTitle}" Margin="0" />
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Tiny}" Margin="0,4,0,12" />
+                        <Grid>
+                            <TextBlock Text="Brightness" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding Brightness, StringFormat={}{0:0} %}" Style="{StaticResource FieldValue}" />
+                        </Grid>
+                        <Slider Minimum="0" Maximum="100" Value="{Binding Brightness}" Margin="0,3,0,14"
+                                IsEnabled="{Binding HasBrightness}" />
+                        <Grid>
+                            <TextBlock Text="Contrast" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding Contrast, StringFormat={}{0:0} %}" Style="{StaticResource FieldValue}" />
+                        </Grid>
+                        <Slider Minimum="0" Maximum="100" Value="{Binding Contrast}" Margin="0,3,0,0"
+                                IsEnabled="{Binding HasContrast}" />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
             </Grid>
 
             <TextBlock Text="{Binding Status}" Style="{StaticResource Caption}" Margin="2,12,0,0" />
