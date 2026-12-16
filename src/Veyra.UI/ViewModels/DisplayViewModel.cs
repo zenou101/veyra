@@ -36,6 +36,7 @@ public sealed class DisplayViewModel : PageViewModel
     public override string Subtitle => "Tune the colour, then save it as a look you can reuse.";
     public override string Glyph => "\uE7F4";
 
+    public HardwareControlsViewModel Hardware { get; } = new();
     public ObservableCollection<DisplayInfo> Displays { get; } = new();
     public ObservableCollection<PresetCardViewModel> Presets { get; } = new();
     public bool PresetsEmpty => Presets.Count == 0;
@@ -46,6 +47,7 @@ public sealed class DisplayViewModel : PageViewModel
         set
         {
             if (!Set(ref _selectedDisplay, value) || value is null) return;
+            Hardware.Load(value);
             _ = LoadForDisplayAsync();
         }
     }
@@ -346,6 +348,7 @@ public sealed class DisplayViewModel : PageViewModel
         IsBusy = true;
         try
         {
+            Hardware.Restore();
             var result = await AppServices.Colour.RestoreAsync(SelectedDisplay, default);
             await LoadForDisplayAsync();
             Status = result.Message;

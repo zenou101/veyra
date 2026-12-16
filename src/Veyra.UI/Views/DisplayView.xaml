@@ -191,8 +191,8 @@
                 </StackPanel>
 
                 <!-- Saved looks -->
-                <Border Grid.Column="1" Style="{StaticResource Panel}" Padding="18" Margin="12,0,0,0"
-                        VerticalAlignment="Top">
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
+                <Border Style="{StaticResource Panel}" Padding="18">
                     <StackPanel>
                         <Grid>
                             <TextBlock Text="Saved looks" Style="{StaticResource SectionTitle}" Margin="0" />
@@ -257,6 +257,37 @@
                         </Grid>
                     </StackPanel>
                 </Border>
+
+                <!-- Monitor hardware brightness and contrast (DDC/CI); hidden when the monitor does not expose it. -->
+                <Border Padding="18" Margin="0,12,0,0"
+                        DataContext="{Binding Hardware}">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource Panel}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAvailable}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <TextBlock Text="Monitor hardware" Style="{StaticResource SectionTitle}" Margin="0" />
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource Tiny}" Margin="0,4,0,12" />
+                        <Grid>
+                            <TextBlock Text="Brightness" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding Brightness, StringFormat={}{0:0} %}" Style="{StaticResource FieldValue}" />
+                        </Grid>
+                        <Slider Minimum="0" Maximum="100" Value="{Binding Brightness}" Margin="0,3,0,14"
+                                IsEnabled="{Binding HasBrightness}" />
+                        <Grid>
+                            <TextBlock Text="Contrast" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding Contrast, StringFormat={}{0:0} %}" Style="{StaticResource FieldValue}" />
+                        </Grid>
+                        <Slider Minimum="0" Maximum="100" Value="{Binding Contrast}" Margin="0,3,0,0"
+                                IsEnabled="{Binding HasContrast}" />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
             </Grid>
 
             <TextBlock Text="{Binding Status}" Style="{StaticResource Caption}" Margin="2,12,0,0" />
