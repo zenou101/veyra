@@ -72,5 +72,5 @@ This file separates what has been measured from what has only been designed for.
 | Item | Status |
 | --- | --- |
 | Rust and C# guard exit codes on 6 simulated scenarios with real Windows objects | verified identical |
-| Rollback of a real display change by the Rust guard | **not hardware-verified** |
+| Rollback of a real display change by the Rust guard | verified once on the RX 7800 XT (165 to 60 Hz and back, harness run, single display) |
 | Launch latency with third-party antivirus (Norton) | slow first launch observed; unresolved, see `native/veyra-guard/README.md` |

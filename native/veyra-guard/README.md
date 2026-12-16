@@ -54,7 +54,7 @@ regenerate with `VEYRA_WRITE_GOLDEN=1`). Both languages must accept the same fil
 | Rust unit/parity tests | 18 pass |
 | C# suite incl. 2 new golden tests | 58 pass |
 | C# vs Rust smoke, 6 scenarios on real Windows objects | identical exit codes |
-| Real display revert with Rust guard | **NOT verified**: no scenario was allowed to change this machine's displays |
+| Real display revert with Rust guard | **Verified once, 2026-12-16**: RX 7800 XT, LS24AG32x 1920x1080, 165 -> 60 Hz via GuardHarness with VEYRA_GUARD=rust, unconfirmed; the Rust guard restored 165 Hz on its 25 s timeout (log: "Restored ... @165"). Single display, single run; portrait/multi-monitor and the Keep/Revert dialog not tested |
 | Rust Anything | Not used for this unit: it is an exe, not a library, and Rust Anything's C# bridge needs `public static` pure methods (no `profile`/`shadow` for C#). The C# store served as the oracle through golden files instead |
 | Memory/handle leaks | Handles are RAII (`Owned`); not measured with a leak tool |
 
