@@ -1,6 +1,6 @@
 [package]
 name = "veyra-guard"
-version = "1.0.2"
+version = "1.1.0"
 edition = "2021"
 description = "Out-of-process display recovery guard for Veyra (Rust port of Veyra.DisplayGuard)"
 license = "GPL-3.0-or-later"
