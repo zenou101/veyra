@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1",
+  "token": "sv",
+  "createdAt": "2026-12-16T11:12:50.2708107+00:00",
+  "displays": [
+    {
+      "id": "d1",
+      "gdiDeviceName": "\\\\.\\DISPLAY1",
+      "width": 1920,
+      "height": 1080,
+      "refreshRate": 120,
+      "bitsPerPixel": 32,
+      "orientation": 0,
+      "positionX": -1920,
+      "positionY": -1,
+      "displayFixedOutput": 0,
+      "displayFlags": 0
+    }
+  ],
+  "checksum": "F7CDA0524ECBB867D0A5374B55778C8624812B3A946CE25BD10C353ECF369BC3"
+}

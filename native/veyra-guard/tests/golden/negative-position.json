@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1",
+  "token": "a1b2c3",
+  "createdAt": "2026-12-16T11:12:50.2708102+00:00",
+  "displays": [
+    {
+      "id": "d-left",
+      "gdiDeviceName": "\\\\.\\DISPLAY2",
+      "width": 2560,
+      "height": 1440,
+      "refreshRate": 144,
+      "bitsPerPixel": 32,
+      "orientation": 0,
+      "positionX": -2560,
+      "positionY": -120,
+      "displayFixedOutput": 0,
+      "displayFlags": 0
+    },
+    {
+      "id": "d-main",
+      "gdiDeviceName": "\\\\.\\DISPLAY1",
+      "width": 1920,
+      "height": 1080,
+      "refreshRate": 60,
+      "bitsPerPixel": 32,
+      "orientation": 270,
+      "positionX": 0,
+      "positionY": 0,
+      "displayFixedOutput": 1,
+      "displayFlags": 2
+    }
+  ],
+  "checksum": "152503A8C0CDB0BDE22F5E352D37F2BC5F057C92D6104F302EFA5270BE2197F1"
+}

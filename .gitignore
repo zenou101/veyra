@@ -6,3 +6,6 @@ dist/
 .vs/
 TestResults/
 packaging/wix/Components.wxs
+
+# Rust guard build output
+native/veyra-guard/target/

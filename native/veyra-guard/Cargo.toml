@@ -1,0 +1,38 @@
+[package]
+name = "veyra-guard"
+version = "1.0.2"
+edition = "2021"
+description = "Out-of-process display recovery guard for Veyra (Rust port of Veyra.DisplayGuard)"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "veyra_guard"
+path = "src/lib.rs"
+
+[[bin]]
+name = "veyra-guard"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_Time",
+    "Win32_System_LibraryLoader",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+# panic stays "unwind": main maps a panic to exit code 5, as the C# guard does for unexpected errors.

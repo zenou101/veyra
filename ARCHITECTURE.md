@@ -81,3 +81,10 @@ Dark token theme (background `#0B0C0F`, surface `#13151A`, accent `#8B7CF6`), Se
 scale, 12 px card radii, 8 px control radii, 210 px sidebar, custom title bar via `WindowChrome`, and
 reusable styles for buttons, toggles, sliders, chips, inputs and progress bars. Disabled controls
 carry the driver's actual reason rather than a blank state.
+
+## Optional Rust guard
+
+`native/veyra-guard` is an opt-in Rust port of `Veyra.DisplayGuard` with the same command line,
+snapshot format, checksum, named objects and exit codes. The C# guard remains the default; the Rust one
+is chosen only with `VEYRA_GUARD=rust`. This is a deliberate, narrow exception to the "no native
+toolchain" rule above. See `native/veyra-guard/README.md` for differences and verification status.

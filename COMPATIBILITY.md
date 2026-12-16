@@ -66,3 +66,11 @@ This file separates what has been measured from what has only been designed for.
 - Telemetry sampling: one sample when Overview refreshes; there is no background sampling loop.
 - No game-profile process watcher runs in the current UI.
 - The overlay is created only when enabled and destroyed when disabled.
+
+## Rust guard (opt-in, experimental)
+
+| Item | Status |
+| --- | --- |
+| Rust and C# guard exit codes on 6 simulated scenarios with real Windows objects | verified identical |
+| Rollback of a real display change by the Rust guard | **not hardware-verified** |
+| Launch latency with third-party antivirus (Norton) | slow first launch observed; unresolved, see `native/veyra-guard/README.md` |

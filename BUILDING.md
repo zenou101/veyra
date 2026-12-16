@@ -66,3 +66,15 @@ wix build -arch x64 -o dist/Veyra-Setup-1.0.0-x64.msi `
 
 `harvest-wix.ps1` regenerates `packaging/wix/Components.wxs` from `artifacts/app`; run it after every
 publish. See `packaging/wix/README.md` for what the installer does and does not remove.
+
+## Optional Rust guard
+
+Requires a Rust toolchain (stable, MSVC target). It is not part of `Veyra.slnx`.
+
+```
+cd native/veyra-guard
+cargo build --release
+cargo test
+```
+
+To try it, copy `target/release/veyra-guard.exe` next to `Veyra.UI.exe` and set `VEYRA_GUARD=rust`.
