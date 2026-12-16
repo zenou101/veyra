@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1",
+  "token": "",
+  "createdAt": "2026-12-16T11:12:50.2708106+00:00",
+  "displays": [
+    {
+      "id": "d\u00E9tecteur \u2713 \u0022q\u0022 \\ /",
+      "gdiDeviceName": "",
+      "width": 800,
+      "height": 600,
+      "refreshRate": 75,
+      "bitsPerPixel": 16,
+      "orientation": 180,
+      "positionX": 5,
+      "positionY": -7,
+      "displayFixedOutput": 2,
+      "displayFlags": 0
+    }
+  ],
+  "checksum": "26A5CAA3A4678F5EED9EF2D7A4C1B36C3F4D5495BB8C64D53C04FF0209D34E83"
+}

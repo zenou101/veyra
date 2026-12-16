@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1",
+  "token": "token",
+  "createdAt": "2026-12-16T11:12:50.2707121+00:00",
+  "displays": [
+    {
+      "id": "display-1",
+      "gdiDeviceName": "\\\\.\\DISPLAY1",
+      "width": 1920,
+      "height": 1080,
+      "refreshRate": 165,
+      "bitsPerPixel": 32,
+      "orientation": 0,
+      "positionX": 0,
+      "positionY": 0,
+      "displayFixedOutput": 0,
+      "displayFlags": 0
+    },
+    {
+      "id": "display-2",
+      "gdiDeviceName": "\\\\.\\DISPLAY2",
+      "width": 1200,
+      "height": 1920,
+      "refreshRate": 60,
+      "bitsPerPixel": 32,
+      "orientation": 90,
+      "positionX": 1920,
+      "positionY": 0,
+      "displayFixedOutput": 0,
+      "displayFlags": 0
+    }
+  ],
+  "checksum": "075311A6A058313F12F4ACC62BE53E7EA67AB7CF4FB3E6DE4ABA8FBC6993F427"
+}

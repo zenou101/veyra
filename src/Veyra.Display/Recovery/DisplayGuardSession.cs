@@ -22,6 +22,19 @@ public sealed class DisplayGuardSession : IDisposable
         SnapshotPath = snapshotPath;
     }
 
+    /// <summary>
+    /// The C# guard is the default. The Rust guard (veyra-guard.exe, same command line, snapshot and
+    /// exit codes) is used only when VEYRA_GUARD=rust is set and the file is present, so a missing or
+    /// unverified Rust binary can never leave a change without a guard.
+    /// </summary>
+    private static string ResolveGuardPath()
+    {
+        var csharp = Path.Combine(AppContext.BaseDirectory, "Veyra.DisplayGuard.exe");
+        var wantsRust = string.Equals(Environment.GetEnvironmentVariable("VEYRA_GUARD"), "rust", StringComparison.OrdinalIgnoreCase);
+        var rust = Path.Combine(AppContext.BaseDirectory, "veyra-guard.exe");
+        return wantsRust && File.Exists(rust) ? rust : csharp;
+    }
+
     public string Token { get; }
     public string SnapshotPath { get; }
     public bool GuardRunning => _process is { HasExited: false };
@@ -36,10 +49,10 @@ public sealed class DisplayGuardSession : IDisposable
             return null;
         }
 
-        var guardPath = Path.Combine(AppContext.BaseDirectory, "Veyra.DisplayGuard.exe");
+        var guardPath = ResolveGuardPath();
         if (!File.Exists(guardPath))
         {
-            error = "The recovery guard (Veyra.DisplayGuard.exe) is missing, so the change was blocked.";
+            error = "The recovery guard (" + Path.GetFileName(guardPath) + ") is missing, so the change was blocked.";
             return null;
         }
 
