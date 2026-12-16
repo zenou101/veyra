@@ -2,6 +2,26 @@
 
 All notable changes to Veyra. The project follows semantic versioning from 1.0.0.
 
+## [1.1.0] — 2026-12-16
+
+### Added
+
+- A **Monitor hardware** panel on Display with DDC/CI brightness and contrast, hidden when the
+  monitor does not expose them. Restore original restores the hardware values too.
+- `docs/DESIGN.md` documenting the design tokens, type, spacing and motion.
+
+### Changed
+
+- Redesigned the interface with a neutral flat design system and a single accent colour.
+- One type family and even text spacing across the app.
+- The sidebar now holds Display, Customize and More. The Resolution, Monitor, Crosshair and
+  Profiles pages, the tray crosshair item and the crosshair shortcut are removed.
+
+### Fixed
+
+- Page subtitle indent, clipped crosshair descriptions, overlapping or clipped text and shortcut
+  fields at the minimum window size.
+
 ## [1.0.2] — 2026-11-25
 
 ### Changed
